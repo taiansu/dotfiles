@@ -24,6 +24,9 @@
 #   PROMPT_GIT_ACTION      merge / rebase / cherry-pick / ... or empty
 #   PROMPT_GIT_DIRTY       1 when staged+unstaged+untracked+conflicted > 0
 
+# Colors: ZSH_PALETTE from palette.zsh, next to this file once symlinks resolve.
+(( $+functions[zsh_palette_load] )) || source ${${(%):-%x}:A:h}/palette.zsh
+
 typeset -g PROMPT_GIT=''
 typeset -gi PROMPT_GIT_REPO=0 PROMPT_GIT_DETACHED=0 PROMPT_GIT_DIRTY=0
 typeset -gi PROMPT_GIT_AHEAD=0 PROMPT_GIT_BEHIND=0 PROMPT_GIT_STAGED=0 PROMPT_GIT_UNSTAGED=0
@@ -80,7 +83,7 @@ prompt_apply_layout() {
   if (( ! show_time )); then
     RPROMPT=''
   elif (( time_controlled )); then
-    RPROMPT='%F{#9ca3b5}%D{%H:%M:%S}%f'
+    RPROMPT="%F{${ZSH_PALETTE[time]}}%D{%H:%M:%S}%f"
   else
     RPROMPT=$native_rprompt
   fi

@@ -188,26 +188,21 @@ if (( $+commands[atuin] )); then
 fi
 
 # zsh-fast-syntax-highlighting must load after plugins that synchronously register ZLE widgets.
-if [[ -s "${homebrew_prefix[$CPUTYPE]}/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" ]] &&
-  source "${homebrew_prefix[$CPUTYPE]}/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"; then
-  FAST_HIGHLIGHT_STYLES[command]='fg=#98c379'
-  FAST_HIGHLIGHT_STYLES[builtin]='fg=#98c379'
-  FAST_HIGHLIGHT_STYLES[alias]='fg=#98c379'
-  FAST_HIGHLIGHT_STYLES[unknown-token]='fg=#e06c75,bold'
-  FAST_HIGHLIGHT_STYLES[path]='fg=#61afef,underline'
-  FAST_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#e5c07b'
-  FAST_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#e5c07b'
-  FAST_HIGHLIGHT_STYLES[variable]='fg=#c678dd'
-fi
-
-# Keep suggestions dimmer than the command being edited.
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#5c6370'
+# Its colors come from palette.zsh, applied after local.zsh below.
+[[ -s "${homebrew_prefix[$CPUTYPE]}/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" ]] &&
+  source "${homebrew_prefix[$CPUTYPE]}/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
 
 
 # Kaisian prompt options: machine-generated, loaded before local.zsh so user overrides win
 [[ -r ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/kaisian-prompt.zsh ]] && source ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/kaisian-prompt.zsh
 # Machine-local overrides (PROMPT_CHAR, ...): not in the repo, loaded before the prompt
 [[ -r ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/local.zsh ]] && source ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/local.zsh
+
+# Background-aware colors (ZSH_BG from local.zsh wins over the terminal query)
+if [[ -r ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/palette.zsh ]]; then
+  source ${XDG_CONFIG_HOME:-$HOME/.config}/zsh/palette.zsh
+  zsh_palette_apply_highlight
+fi
 
 # Hide paths only in the recording subshell; keep the rest of the environment.
 if [[ ${DOTFILES_HIDE_PATH:-0} == 1 ]]; then
