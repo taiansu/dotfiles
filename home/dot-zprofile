@@ -65,6 +65,9 @@ path_prepend_if_dir "$HOMEBREW_PATH/opt/macos-trash/bin"
 # Obsidian CLI
 path_prepend_if_dir /Applications/Obsidian.app/Contents/MacOS
 
+# Rex CLI
+path_prepend_if_dir "${REX_BIN_DIR:-$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS}"
+
 # bun
 path_prepend_if_dir "$HOME/.cache/.bun/bin"
 
