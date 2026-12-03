@@ -47,7 +47,7 @@ class PromptRenderingTest(unittest.TestCase):
         expected = {
             # mode: (path, branch/input, clock)
             "dark": ("134;184;201", "198;198;192", "5;246"),
-            "light": ("31;110;134", "58;58;54", "2;107;114;128"),
+            "light": ("18;117;138", "61;70;82", "2;122;130;140"),
         }
         for mode, (path, branch, clock) in expected.items():
             with self.subTest(mode=mode):

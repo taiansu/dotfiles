@@ -10,8 +10,9 @@
 
 typeset -gA ZSH_PALETTE
 
-# Roles. Dark values are the original One Dark-ish colors; light values keep
-# the same hues and stay readable on a #faf9f5-like background.
+# Roles. Dark values are the original One Dark-ish colors. Light values follow
+# the Rex "Coastal Linen" theme (bg #faf6ee): its accent for the path, its text
+# color for input, and its terminal ANSI colors for everything else.
 typeset -gA _zsh_palette_dark=(
   path         '#86b8c9'
   input        '#c6c6c0'
@@ -28,19 +29,19 @@ typeset -gA _zsh_palette_dark=(
   autosuggest  '#5c6370'
 )
 typeset -gA _zsh_palette_light=(
-  path         '#1f6e86'
-  input        '#3a3a36'
-  git-ahead    '#3a8a82'
-  git-dirty    '#b5473a'
-  git-staged   '#66891f'
-  time         '#6b7280'
-  clock        '#6b7280'
-  hl-command   '#3b8b3b'
-  hl-unknown   '#c0392b'
-  hl-path      '#1d5fa8'
-  hl-string    '#8a6100'
-  hl-variable  '#8a3fb0'
-  autosuggest  '#9a9a94'
+  path         '#12758a'  # accent
+  input        '#3d4652'  # text
+  git-ahead    '#2f8fa6'  # ANSI 6 cyan
+  git-dirty    '#c25547'  # ANSI 1 red
+  git-staged   '#57904d'  # ANSI 2 green
+  time         '#7a828c'  # ANSI 8 bright black
+  clock        '#7a828c'
+  hl-command   '#57904d'  # ANSI 2 green
+  hl-unknown   '#c25547'  # ANSI 1 red
+  hl-path      '#3a74ad'  # ANSI 4 blue
+  hl-string    '#ac8125'  # ANSI 3 yellow
+  hl-variable  '#91589a'  # ANSI 5 magenta
+  autosuggest  '#a3a5a7'  # scrollbar-hover gray, dimmer than input
 )
 
 # Set REPLY to the terminal background, "light" or "dark"; return 1 when unknown.
