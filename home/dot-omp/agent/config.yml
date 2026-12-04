@@ -24,9 +24,6 @@ retry:
       - openai/gpt-5.6-luna
 dev:
   autoqaConsent: granted
-theme:
-  dark: dark-lunar-custom
-  light: light-zenith
 statusLine:
   separator: none
   transparent: true
