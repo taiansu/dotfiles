@@ -102,6 +102,11 @@ and when prompt options (`--multiline`, `--show-time`) are chosen it writes
 `~/.config/zsh/kaisian-prompt.zsh` (`KAISIAN_PROMPT_MULTILINE=true|false` and
 `KAISIAN_PROMPT_SHOW_TIME=true|false`).
 
+The base package does not pin language runtimes or ship a `.tool-versions`
+file. kaisian writes only the selected runtimes to `~/.config/mise/conf.d/kaisian.toml`.
+The npm, RubyGems and Mix default-install lists are intentionally empty: a
+runtime installation should not implicitly install unrelated tools or AI CLIs.
+
 Preview first with `--simulate --verbose`; it lists every `LINK` and aborts on
 conflicts without touching the filesystem. `--no-folding` is required so that
 `~/.config` and other shared directories stay real directories instead of
