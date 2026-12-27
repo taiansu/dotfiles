@@ -1,7 +1,7 @@
 [tools]
 erlang = "29.0.5"
 elixir = "1.20.4-otp-29"
-node = "24.14.1"
+node = "26.13.0"
 python = "3.14.6"
 rust = "latest"
 go = "latest"
