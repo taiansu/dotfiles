@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.2.0",
+  "lastChangelogVersion": "1.8.0",
   "theme": "dark",
   "warnings": {
     "anthropicExtraUsage": false
@@ -16,5 +16,11 @@
   "extensions": [
     "-builtin:mcp"
   ],
-  "deviceId": "09b90f89-37fd-44bb-ad89-7e830ad98e30"
+  "deviceId": "09b90f89-37fd-44bb-ad89-7e830ad98e30",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3"
+  }
 }
