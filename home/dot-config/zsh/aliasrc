@@ -188,6 +188,7 @@ alias z="zed"
 
 # agents exit
 alias /exit="exit"
+alias /ext="exit"
 
 # claude
 alias cl="npx ccxray claude --disallowedTools ExitPlanMode --disallowedTools AskUserQuestion"
