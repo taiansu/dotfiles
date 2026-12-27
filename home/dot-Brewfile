@@ -6,7 +6,6 @@ tap "hashicorp/tap", trusted: true
 tap "ktakada42/tap"
 tap "osx-cross/arm", trusted: true
 tap "osx-cross/avr", trusted: true
-tap "peonping/tap", "https://github.com/PeonPing/homebrew-tap", trusted: true
 tap "possatti/possatti", trusted: true
 tap "qmk/qmk", trusted: true
 tap "romkatv/gitstatus", trusted: true
@@ -192,8 +191,6 @@ brew "hashicorp/tap/terraform"
 brew "ktakada42/tap/gwx"
 # GNU Tools for ARM Embedded Processors - GCC
 brew "osx-cross/arm/arm-none-eabi-gcc@8", trusted: true
-# Sound effects and desktop notifications for AI coding agents
-brew "peonping/tap/peon-ping", trusted: true
 # "pokemonsay" is like "cowsay" but for pokémon.
 brew "possatti/possatti/pokemonsay"
 # Quantum Mechanical Keyboard (QMK) Firmware

@@ -53,42 +53,6 @@ omp:
     mkdir -p ~/.cache/zsh/completions
     omp completions zsh > ~/.cache/zsh/completions/omp.zsh
 
-# Install or update peon-ping with the local OMP adapter patch.
-peon-ping: ensure-brew
-    #!/usr/bin/env bash
-    set -euo pipefail
-    brew install peonping/tap/peon-ping
-    peon-ping-setup
-    bash "$(brew --prefix peonping/tap/peon-ping)/libexec/adapters/omp.sh"
-
-    readonly adapter_dir="$HOME/.omp/agent/extensions/peon-ping"
-    readonly adapter_file="$adapter_dir/peon-ping.ts"
-    readonly patch_file={{quote(justfile_directory())}}/patches/peon-ping/omp-notification-lifecycle.patch
-
-    if [[ ! -f "$adapter_file" ]]; then
-        printf 'Error: upstream OMP adapter not found: %s\n' "$adapter_file" >&2
-        exit 1
-    fi
-    if [[ ! -f "$patch_file" ]]; then
-        printf 'Error: tracked OMP adapter patch not found: %s\n' "$patch_file" >&2
-        exit 1
-    fi
-    if ! git -C "$adapter_dir" apply --check "$patch_file"; then
-        printf 'Error: peon-ping OMP adapter changed upstream; refresh patch: %s\n' "$patch_file" >&2
-        exit 1
-    fi
-
-    git -C "$adapter_dir" apply "$patch_file"
-
-# Configure Pushover using credentials supplied via environment variables.
-peon-ping-pushover:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    : "${PUSHOVER_USER_KEY:?Set PUSHOVER_USER_KEY before running this recipe}"
-    : "${PUSHOVER_APP_TOKEN:?Set PUSHOVER_APP_TOKEN before running this recipe}"
-    peon mobile pushover "$PUSHOVER_USER_KEY" "$PUSHOVER_APP_TOKEN"
-    peon mobile test
-
 # Install or update Collie and Herdr Plus.
 herdr-plugins:
     herdr plugin install AltanS/collie --yes
