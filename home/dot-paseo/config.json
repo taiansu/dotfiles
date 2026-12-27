@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "daemon": {
+    "listen": "127.0.0.1:6767",
+    "mcp": {
+      "injectIntoAgents": true
+    },
+    "browserTools": {
+      "enabled": true
+    },
+    "enableTerminalAgentHooks": true,
+    "terminalProfiles": [
+      {
+        "id": "omp",
+        "name": "Oh My Pi",
+        "command": "omp",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "omp"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "command": "codex",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "codex"
+      },
+      {
+        "id": "claude",
+        "name": "Claude Code",
+        "command": "claude",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "claude"
+      },
+      {
+        "id": "pi",
+        "name": "Pi",
+        "command": "pi",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "pi"
+      },
+      {
+        "id": "profile_mxanyue2_kwscqfol0hm",
+        "name": "Antigrafity",
+        "command": "agy",
+        "args": [
+          "{{{prompt}}}"
+        ]
+      }
+    ],
+    "agentProfiles": [
+      {
+        "id": "agent_profile_mwweiuye_rd66l6rq8ai",
+        "name": "GPT-6.2 Astra",
+        "provider": "omp",
+        "model": "openai-codex/gpt-6.2-astra",
+        "modeId": "full",
+        "thinkingOptionId": "auto"
+      }
+    ],
+    "cors": {
+      "allowedOrigins": [
+        "https://app.paseo.sh"
+      ]
+    },
+    "relay": {
+      "enabled": true
+    }
+  },
+  "app": {
+    "baseUrl": "https://app.paseo.sh"
+  },
+  "pluginsEnabled": true,
+  "plugins": {
+    "paseo-coastal-linen": {
+      "source": "directory",
+      "path": "/Users/tai/.paseo/plugins/paseo-coastal-linen/f6427519-4865-46b1-9edc-e824b96eec8a/checkout",
+      "enabled": true
+    },
+    "paseo-pane-tweaks": {
+      "source": "directory",
+      "path": "/Users/tai/.paseo/plugins/paseo-pane-tweaks/b16303b0-de8b-4424-b2fe-4449e44ae577/checkout",
+      "enabled": true
+    },
+    "paseo-rex-themes": {
+      "source": "directory",
+      "path": "/Users/tai/Documents/paseo-rex-themes",
+      "enabled": true
+    }
+  },
+  "agents": {
+    "providers": {
+      "omp": {
+        "enabled": true,
+        "additionalModels": [
+          {
+            "id": "openai-codex/gpt-6.2-astra",
+            "label": "GPT-6.2 Astra",
+            "isDefault": true
+          }
+        ]
+      },
+      "opencode": {
+        "enabled": false
+      },
+      "copilot": {
+        "enabled": false
+      },
+      "pi": {
+        "enabled": true
+      },
+      "antigravity": {
+        "enabled": true
+      },
+      "claude": {
+        "enabled": true
+      }
+    },
+    "resumeOnStartup": true
+  },
+  "features": {
+    "dictation": {
+      "enabled": false
+    },
+    "voiceMode": {
+      "enabled": false
+    }
+  }
+}
