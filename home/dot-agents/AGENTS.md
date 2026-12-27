@@ -21,3 +21,12 @@ high-level view and key process, then work backward from the end goal.
 - If `OBSIDIAN_DEFAULT_NOTE_DIR` is unset or empty, is an absolute path, or resolves outside the vault, ignore it and choose a suitable existing location within the vault based on the request and vault structure. Do not create a new top-level category solely as a fallback.
 - Notes use YAML frontmatter containing `title`, `created`, and `tags`, followed by one H1 heading matching the title.
 - If `OBSIDIAN_VAULT_PATH` is unset, empty, or does not point to an available directory, locate the vault through Obsidian configuration or directory scans.
+
+## Calendar
+
+- Create events in macOS Calendar.app. Personal events go to the calendar named `Tai An Su`; work-related events go to the calendar named `taiansu@eagle-irent.com` (the primary calendar of the work account, not `開發部行事曆` or `開發部 attendance`).
+- If an event is ambiguous between personal and work, ask before creating it.
+
+## File deletion
+
+- Delete files and directories with `trash` (Homebrew `macos-trash`, first in `PATH`; it accepts and ignores `rm` flags such as `-rf`), not `rm`, `/bin/rm`, `unlink`, `find -delete`, or language-level deletion such as Python `os.remove` / `shutil.rmtree`, unless I explicitly ask for permanent deletion.
