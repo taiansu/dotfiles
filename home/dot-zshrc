@@ -363,3 +363,7 @@ _dotfiles_source_completion_cache \
 
 # call zprof at the end of file
 # zprof
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/tai/.local/bin:$PATH"

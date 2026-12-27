@@ -24,11 +24,16 @@
     "claude-acp": {
       "type": "registry"
     },
-    "gemini": {
-      "type": "registry"
-    },
     "codex-acp": {
       "type": "registry"
+    },
+    "Antigravity": {
+      "default_config_options": {
+        "model": "gemini-4-carbon"
+      },
+      "type": "custom",
+      "command": "agy",
+      "args": ["acp"]
     }
   },
   "context_servers": {
@@ -65,6 +70,8 @@
   "buffer_font_size": 18,
   "buffer_font_fallbacks": [".ZedMono"],
   "ui_font_size": 18,
+  "agent_ui_font_size": 18,     // Agent 回覆的字級
+  "agent_buffer_font_size": 18,  // 輸入框和你送出訊息的字級
   "buffer_font_features": {
     "calt": false,
     "liga": false,
