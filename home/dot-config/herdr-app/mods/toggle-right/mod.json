@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "Toggle right pane",
+  "overlay": { "kind": "popup", "width": 156, "height": 40 }
+}

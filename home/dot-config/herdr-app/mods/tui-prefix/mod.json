@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "TUI shortcuts",
+  "overlay": { "kind": "dialog", "width": 492, "height": 302 }
+}
